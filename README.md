@@ -1,2 +1,13 @@
-# llm-quantitative-research-workflow-preprint
-Public timestamped release of a preprint on constrained LLM code generation in quantitative research.
+# A Framework for Constraining Large Language Model Code in Quantitative Research Workflows
+
+Author: Tu Mengze
+
+Version: 1.0  
+Public release date: 18 December 2026
+
+This repository preserves a public version of the manuscript for
+timestamping, version identification, and scholarly reference.
+
+This manuscript has not been peer reviewed.
+
+Large language models can shorten the implementation cycle of quantitative research, but no current model can be assumed to produce error-free research software. Generated programs may contain faults that were not anticipated by the prompt author, and some faults remain silent because the code runs and produces plausible outputs. Expert review is therefore necessary. A rigorous quantitative workflow also requires robustness tests and component ablations in addition to the primary strategy run. If a language model independently rewrites the strategy inside these downstream experiments, the implementation may drift in data alignment, signal rules, portfolio construction, or event handling. The resulting comparisons no longer isolate the intended parameter or component. We present a code-constraining framework that addresses these problems at two levels. At the project level, a single strategy implementation serves as the sole source of strategy semantics. Robustness and component ablation programs must import and invoke this implementation and may not copy its logic. The robustness parameter grid retains the complete original configuration as its final combination, allowing direct comparison between the primary and robustness execution paths. At the module level, versioned templates separate tested fixed code from model-editable strategy slots. An abstract syntax tree validator checks fixed functions, signatures, slot boundaries, forbidden calls, and the prescribed call graph before execution. Fixed helpers implement controls for point-in-time joins, historical state intervals, trading-date mapping, checks on the source and date range of price data, portfolio construction, and standardized outputs. We measure the code requiring repeated human review in 30 template-conforming research projects. The median physical footprint of the available workflow modules is 1,475 lines, whereas the code regions reviewed for each strategy have a median of 216 lines, an 85.4% reduction computed from the sample medians. We also present two development cases demonstrating the architecture's ability to expose errors that survive successful execution. The framework supports high-quality research code generation under human judgment and direction. It limits avoidable implementation variation, concentrates human review on strategy-specific logic, and preserves a clear separation between implementation assurance and the economic evaluation of a research hypothesis.
